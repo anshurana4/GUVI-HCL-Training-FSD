@@ -1,0 +1,40 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.navbar{
+    border: 5px solid black;
+    padding: 10px;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    background-color: black;
+
+}
+a{
+    text-decoration: none;
+    padding: 15px;
+    color: white;
+}
+
+.mid{
+    display: flex;
+    margin-top: 30px;
+    padding: 50px;
+    gap: 200px;
+
+
+}
+.content{
+    border: solid black 15px;
+    margin-top: 40px;
+
+}
+.image{
+    border: 10px;
+   
+    border-radius: 20px;
+}

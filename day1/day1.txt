@@ -1,0 +1,24 @@
+beta version - user accept version
+
+
+1. waterfall model(each phase fnished before the nest phase start) convert into agile model(iterative - work happens in short srpints (1-4 weeks))
+2. CI/CD pipline is a DevOps practice used to automatically build, test, and deploy software whenever developers make changes to their code.
+3.TDD (Test-Driven Development)-It is a software development approach in which developers write test cases before writing the actual code.
+
+
+Roles In Software Development Team:-
+Frontend - 
+Backend-
+Full Stack Developer-
+UI/UX designer(jo user ko dikh raha) , QA/Test Engineer 
+
+HOW INTERNET WORK:-
+1. Type of url - laptop IP - proxy server - server provider server - main IP
+2. DNS lookup- 
+3. ISP Routing- 
+4. Reach Server-
+5. Response Sent- 
+
+protocol - set of rules and regulations that govern how two or more devices communicate and exchange data over a network.
+
+

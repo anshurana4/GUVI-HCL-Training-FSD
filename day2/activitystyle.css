@@ -1,0 +1,10 @@
+.content{
+    display: flex;
+    gap: 10px;
+
+}
+.phone{
+    border: 5px solid;
+    margin: 30px;
+    padding: 40px;
+}

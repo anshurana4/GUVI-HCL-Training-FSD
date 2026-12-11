@@ -1,0 +1,32 @@
+=> XML- extensible markup language:- used to store, organize, and transfer data in a structured and readable format.
+   Unlike HTML, which focuses on displaying data, XML focuses on storing and describing data.
+1. xml , json - are use to transfer the data(whenever we write these language the need metadata(data of data))
+2. tags based language called markup language.
+3. why we used html?
+=> used to create the structure of web page , static contains.
+=> how to make html dynamic => java script(basic step)
+HTML5:- add new tags , audio video support etc. but it still not compatable to industry
+#SEMENTIC:- -> refers to HTML tags that clearly describe the meaning and purpose of the content inside them.
+            -> increase the readability of code
+DOCTYPE:- describe it is a html5 file.
+html- two child-> body(conatin content of web page) , head(conatin title tag)
+
+=> remote image address -> can increase the traffic , show copy right issue , if server of other site is down image also not show in our site.
+=> paragraph tag write inside the article tag
+=> img tag write inside the figure tag /
+=> a tag write inside the nav tag
+
+//CSS3
+=> selector:- determin the which html elements apply to css.
+#BOX LAYOUT:-
+1. 
+
+
+
+
+
+
+
+			
+
+
