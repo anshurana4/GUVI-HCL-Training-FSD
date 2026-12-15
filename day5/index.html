@@ -50,6 +50,7 @@
                 <th>Email</th>
                 <th>Employee ID</th>
                 <th>Qualification</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -59,52 +60,104 @@
 
     <script>
 
-      let employees = [];
+        let employees = [];
+
+        let editingIndex = null;
 
         let form = document.getElementById("employeeForm");
 
-        form.addEventListener("submit" , function(event){
+        let tableBody = document.getElementById("tableBody");
+
+        let submitButton = form.querySelector('button[type="submit"]');
+
+        function renderEmployees() {
+
+            tableBody.replaceChildren();
+
+            employees.forEach(function(employee, index) {
+
+                let row = document.createElement("tr");
+
+                [employee.name, employee.email, employee.empId, employee.qualification].forEach(function(value) {
+                    let cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                let actionsCell = document.createElement("td");
+
+                let editButton = document.createElement("button");
+                
+                editButton.type = "button";
+                editButton.textContent = "Edit";
+                editButton.dataset.action = "edit";
+                editButton.dataset.index = index;
+
+                let deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.textContent = "Delete";
+                deleteButton.classList.add("delete-button");
+                deleteButton.dataset.action = "delete";
+                deleteButton.dataset.index = index;
+
+                actionsCell.append(editButton, " ", deleteButton);
+                row.appendChild(actionsCell);
+                tableBody.appendChild(row);
+            });
+        }
+
+        form.addEventListener("submit", function(event) {
             event.preventDefault();
 
-            let name = document.getElementById("name").value;
-            let email   = document.getElementById("email").value;
-            let empId = document.getElementById("empId").value
-            let qualification = document.getElementById("qualification").value;
-
-
             let employee = {
-                name:name,
-                email : email,
-                empId : empId,
-                qualification: qualification
+                name: document.getElementById("name").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                empId: document.getElementById("empId").value.trim(),
+                qualification: document.getElementById("qualification").value
             };
 
+            if (editingIndex === null) {
+                employees.push(employee);
+            } else {
+                employees[editingIndex] = employee;
+                editingIndex = null;
+                submitButton.textContent = "Submit";
+            }
 
-            employees.push(employee);
-                     let tableBody = document.getElementById("tableBody");
-
-            tableBody.innerHTML = "";
-
-            employees.forEach(function(emp) {
-
-                let row = `
-                    <tr>
-                        <td>${emp.name}</td>
-                        <td>${emp.email}</td>
-                        <td>${emp.empId}</td>
-                        <td>${emp.qualification}</td>
-                    </tr>
-                `;
-
-                tableBody.innerHTML += row;
-
-            });
-
-          
+            renderEmployees();
             form.reset();
+        });
 
-            console.log(employees);
+        tableBody.addEventListener("click", function(event) {
+            let button = event.target.closest("button");
+            if (!button) {
+                return;
+            }
 
+            let index = Number(button.dataset.index);
+
+            if (button.dataset.action === "delete") {
+                employees.splice(index, 1);
+                if (editingIndex === index) {
+                    editingIndex = null;
+                    form.reset();
+                    submitButton.textContent = "Submit";
+                } else if (editingIndex !== null && index < editingIndex) {
+                    editingIndex -= 1;
+                }
+                renderEmployees();
+                return;
+            }
+
+            if (button.dataset.action === "edit") {
+                let employee = employees[index];
+                document.getElementById("name").value = employee.name;
+                document.getElementById("email").value = employee.email;
+                document.getElementById("empId").value = employee.empId;
+                document.getElementById("qualification").value = employee.qualification;
+                editingIndex = index;
+                submitButton.textContent = "Update Employee";
+            }
         });
     
     </script>
